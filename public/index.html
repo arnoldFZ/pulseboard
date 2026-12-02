@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoho MCP Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Zoho MCP Manager</h1>
+        <p class="subtitle">Control local de sandboxes, URLs MCP y sesiones OAuth</p>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn btn-ghost" type="button">Actualizar</button>
+        <button id="restartBtn" class="btn btn-primary" type="button">Reiniciar mcp-remote</button>
+      </div>
+    </header>
+
+    <section class="summary" id="summary">
+      <div class="card">
+        <span class="label">Sandbox activo</span>
+        <strong id="activeSandbox">-</strong>
+      </div>
+      <div class="card">
+        <span class="label">Procesos mcp-remote</span>
+        <strong id="runningPids">0</strong>
+      </div>
+      <div class="card wide">
+        <span class="label">Auth dir en mcp_config.json</span>
+        <code id="currentAuthDir">-</code>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <section class="grid" id="sandboxGrid"></section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
